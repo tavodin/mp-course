@@ -3,6 +3,7 @@ package io.github.tavodin.mp_course.controllers;
 import io.github.tavodin.mp_course.dto.CategoryDTO;
 import io.github.tavodin.mp_course.dto.CategoryRequestDTO;
 import io.github.tavodin.mp_course.services.CategoryService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -31,7 +32,7 @@ public class CategoryController {
     }
 
     @PostMapping
-    public ResponseEntity<CategoryDTO> save(@RequestBody CategoryRequestDTO requestDTO) {
+    public ResponseEntity<CategoryDTO> save(@Valid @RequestBody CategoryRequestDTO requestDTO) {
         CategoryDTO dto = categoryService.save(requestDTO);
 
         URI uri = ServletUriComponentsBuilder
@@ -44,7 +45,7 @@ public class CategoryController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CategoryDTO> update(@PathVariable Long id, @RequestBody CategoryRequestDTO requestDTO) {
+    public ResponseEntity<CategoryDTO> update(@PathVariable Long id, @Valid @RequestBody CategoryRequestDTO requestDTO) {
         return ResponseEntity.ok(categoryService.update(id, requestDTO));
     }
 
