@@ -11,6 +11,7 @@ import org.springframework.security.oauth2.core.oidc.OidcScopes;
 import org.springframework.security.oauth2.server.authorization.token.JwtEncodingContext;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenCustomizer;
 
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -44,7 +45,10 @@ public class TokenCustomizerConfig {
                         .orElseThrow(() -> new UsernameNotFoundException("Username not found"));
 
                 context.getClaims().claim("sub", user.getId());
-                context.getClaims().claim("roles", user.getRoles());
+
+                List<String> roles = user.getRoles().stream().map(role -> role.getName()).toList();
+
+                context.getClaims().claim("roles", roles);
 
                 if(scopes.contains(OidcScopes.PROFILE)) {
                     context.getClaims().claim("name", user.getName());
@@ -53,7 +57,6 @@ public class TokenCustomizerConfig {
                 if(scopes.contains(OidcScopes.EMAIL)) {
                     context.getClaims().claim("email", user.getEmail());
                 }
-
             }
         };
     }
