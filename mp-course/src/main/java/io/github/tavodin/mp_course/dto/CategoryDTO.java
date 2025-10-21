@@ -3,7 +3,6 @@ package io.github.tavodin.mp_course.dto;
 public class CategoryDTO {
 
     private Long id;
-
     private String name;
 
     public Long getId() {
