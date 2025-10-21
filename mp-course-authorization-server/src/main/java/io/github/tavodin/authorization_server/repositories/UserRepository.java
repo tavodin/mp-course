@@ -1,4 +1,4 @@
-package io.github.tavodin.authorization_server.config;
+package io.github.tavodin.authorization_server.repositories;
 
 import io.github.tavodin.authorization_server.entities.User;
 import org.springframework.data.jpa.repository.EntityGraph;

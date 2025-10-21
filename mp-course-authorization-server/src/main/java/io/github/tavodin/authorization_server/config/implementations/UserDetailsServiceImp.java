@@ -1,6 +1,6 @@
 package io.github.tavodin.authorization_server.config.implementations;
 
-import io.github.tavodin.authorization_server.config.UserRepository;
+import io.github.tavodin.authorization_server.repositories.UserRepository;
 import io.github.tavodin.authorization_server.entities.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
