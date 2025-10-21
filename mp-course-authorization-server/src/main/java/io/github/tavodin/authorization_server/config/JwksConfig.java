@@ -20,7 +20,7 @@ public class JwksConfig {
     public JWKSource<SecurityContext> jwkSource() throws Exception {
         KeyPair keyPair = generateRsaKey();
         RSAPublicKey publicKey = (RSAPublicKey) keyPair.getPublic();
-        RSAPrivateKey privateKey = (RSAPrivateKey) keyPair.getPublic();
+        RSAPrivateKey privateKey = (RSAPrivateKey) keyPair.getPrivate();
 
         RSAKey rsaKey = new RSAKey.Builder(publicKey)
                 .privateKey(privateKey)
@@ -28,7 +28,7 @@ public class JwksConfig {
                 .build();
 
         JWKSet jwkSet = new JWKSet(rsaKey);
-        return (((jwkSelector, securityContext) -> jwkSelector.select(jwkSet)));
+        return ((jwkSelector, securityContext) -> jwkSelector.select(jwkSet));
     }
 
     private static KeyPair generateRsaKey() throws Exception {
