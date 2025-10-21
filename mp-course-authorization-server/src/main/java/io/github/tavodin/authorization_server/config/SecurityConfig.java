@@ -34,7 +34,7 @@ public class SecurityConfig {
 
     @Bean
     @Order(1)
-    public SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http, CustomInfoMapper userInfoMapper) throws Exception {
         System.out.println(encoder().encode("12345"));
         OAuth2AuthorizationServerConfigurer authorizationServerConfigurer =
                 OAuth2AuthorizationServerConfigurer.authorizationServer();
@@ -49,6 +49,7 @@ public class SecurityConfig {
                                                 List.of("openid", "profile", "email"));
                                     })
                                 )
+                                .userInfoEndpoint(userInfo -> userInfo.userInfoMapper(userInfoMapper))
                         )
                 )
                 .authorizeHttpRequests(authorize -> authorize.anyRequest().authenticated())
